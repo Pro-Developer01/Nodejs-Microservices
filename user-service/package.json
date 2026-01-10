@@ -1,0 +1,23 @@
+{
+  "name": "nodejsmicroservices",
+  "version": "1.0.0",
+  "description": "Practicing microservices in nodejs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pro-Developer01/Nodejs-Microservices.git"
+  },
+  "author": "Shashank the mighty",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Pro-Developer01/Nodejs-Microservices/issues"
+  },
+  "homepage": "https://github.com/Pro-Developer01/Nodejs-Microservices#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "mongoose": "^9.1.2"
+  }
+}
