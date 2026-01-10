@@ -1,14 +1,17 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const app = express();
-const port = 3002;
+const port = process.env.PORT || 3002;
+
+// Use environment variable for MongoDB connection, fallback to localhost for local development
+const mongoUri = process.env.MONGODB_URI || "mongodb://localhost:27017/microservicesTasks";
 
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
 });
 
 mongoose
-  .connect("mongodb://localhost:27017/microservicesTasks")
+  .connect(mongoUri)
   .then(() => {
     console.log("Connected to MongoDB");
   })
