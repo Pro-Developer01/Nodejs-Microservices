@@ -1,39 +1,23 @@
 services:
-  mongodb:
-    image: mongo:7
-    container_name: mongodb
+  mongo:
+    image: mongodb/mongodb-community-server:latest
+    container_name: mongoSelf
     ports:
       - "27017:27017"
     volumes:
-      - mongodb-data:/data/db
-    networks:
-      - microservices-network
-    restart: unless-stopped
-    healthcheck:
-      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
-      interval: 5s
-      timeout: 3s
-      retries: 5
-      start_period: 10s
-
+      - mongo_data:/data/db
+    # networks:
+    #   - microservices-network
+    # restart: unless-stopped
+    # healthcheck:
+    #   test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+    #   interval: 5s
   user-service:
     build: ./user-service
     container_name: user-service
     ports:
       - "3001:3001"
-    environment:
-      - MONGODB_URI=mongodb://mongodb:27017/microservicesUsers
-      - PORT=3001
     depends_on:
-      mongodb:
-        condition: service_healthy
-    networks:
-      - microservices-network
-    restart: unless-stopped
-
+      - mongo
 volumes:
-  mongodb-data:
-
-networks:
-  microservices-network:
-    driver: bridge
+  mongo_data:

@@ -10,7 +10,7 @@ const sanitizedUri = mongoUri.replace(/\/\/[^:]+:[^@]+@/, "//***:***@");
 console.log(`Attempting to connect to MongoDB: ${sanitizedUri}`);
 // Connect to MongoDB and start server
 mongoose
-  .connect(mongoUri, {
+  .connect("mongodb://mongo:27017/microservicesUsers", {
     serverSelectionTimeoutMS: 5000, // Timeout after 5s instead of 10s
     socketTimeoutMS: 45000, // Close sockets after 45s of inactivity
   })
