@@ -3,11 +3,7 @@ const mongoose = require("mongoose");
 const app = express();
 const port = process.env.PORT || 3001;
 
-const mongoUri = process.env.MONGODB_URI || "mongodb://localhost:27017/microservicesUsers";
 
-// Log the MongoDB URI being used (for debugging, sanitized)
-const sanitizedUri = mongoUri.replace(/\/\/[^:]+:[^@]+@/, "//***:***@");
-console.log(`Attempting to connect to MongoDB: ${sanitizedUri}`);
 // Connect to MongoDB and start server
 mongoose
   .connect("mongodb://mongo:27017/microservicesUsers", {

@@ -12,6 +12,12 @@ services:
     # healthcheck:
     #   test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
     #   interval: 5s
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmqSelf
+    ports:
+      - "5672:5672"
+      - "15672:15672"
   user-service:
     build: ./user-service
     container_name: user-service
@@ -19,5 +25,21 @@ services:
       - "3001:3001"
     depends_on:
       - mongo
+  task-service:
+    build: ./task-service
+    container_name: task-service
+    ports:
+      - "3002:3002"
+    depends_on:
+      - mongo
+      - rabbitmq
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    ports:
+      - "3003:3003"
+    depends_on:
+      - rabbitmq
+      - task-service
 volumes:
   mongo_data:
